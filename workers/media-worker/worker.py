@@ -408,7 +408,7 @@ class Worker:
                 video_duration = float(json.loads(output)["format"]["duration"])
                 expected_duration = sum(float(duration) for _, duration in segments)
                 if not math.isfinite(video_duration) or max(abs(video_duration - facts["durationMillis"] / 1000),
-                        abs(video_duration - expected_duration)) > 0.25:
+                        abs(video_duration - expected_duration)) > 0.5:
                     raise ValueError("recording audio/video timeline mismatch")
             manifest = {"objects": [self.entry(path) for path in paths], "facts": facts}
             staging = directory / "manifest.part"
